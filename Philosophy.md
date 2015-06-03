@@ -17,7 +17,7 @@ One of the big limiters of how games/other graphical applications look is how ma
 
 A graphics engine needs to be fast. Often, there are situations where you could sacrifice a bit of performance for making the engine simpler to use. In these situations, the answer is always to go with the fast way.
 
-If there needs to be a graphics library that's easier to use, it should be built as an abstraction above the fast, lower level engine. That way, A very intensive game has the fast engine as on option to squeeze out more polygons.
+If there needs to be a graphics library that's easier to use, it should be built as an abstraction above the fast, lower level engine. That way, A very intensive game has the fast engine as an option to squeeze out more polygons.
 
 #### Should not require lower level knowledge to use.
 As important as performance is, it's also important to have a clear abstraction above opengl and graphics hardware.
@@ -28,7 +28,6 @@ An example: The engine should decide the optimal draw order of objects. Not the 
 
 
 ####Flexibility
-/multiple renderers/not locked to usual init/update/done flow/custom shaders
 
 A graphics engine should be flexible. Because a graphics engine can be used for more than games, the engine needs to be able support a very wide range of features.
 
