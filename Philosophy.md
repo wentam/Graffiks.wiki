@@ -6,7 +6,7 @@ Most game engines implement graphics, input, sound, and more in one big project.
 
 By having a separate graphics engine, the user gains several things:
 * The user doesn't need to be tied to a large GUI SDK if they don't want to be. They can use a graphics engine directly.
-* The user can choose which input/sound/other libraries they want to use. There is no perfect library and there will always be pros/cons to each
+* The user can choose which input/sound/physics/other libraries they want to use. There is no perfect library and there will always be pros/cons to each
 * Less overhead for libraries not used
 * A graphics engine can easily be used for non-game things
 
