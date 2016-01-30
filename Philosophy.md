@@ -2,15 +2,14 @@ The current graffiks codebase may or may not fully represent this philosophy. Th
 
 #### A game engine and a graphics engine should be separate things
 
-Most game engines implement graphics, input, sound, and more in one big project. This is very inflexible, and is re-inventing the wheel multiple times over.
+Most game engines implement graphics, input, sound, and other things in one big project. This is very inflexible, and is re-inventing the wheel.
 
 By having a separate graphics engine, the user gains several things:
-* The user doesn't need to be tied to a large GUI SDK if they don't want to be. They can use a graphics engine directly.
+* The user doesn't need to be tied to a large SDK if they don't want to be. They can use a graphics engine directly.
 * The user can choose which input/sound/physics/other libraries they want to use. There is no perfect library and there will always be pros/cons to each
-* Less overhead for libraries not used
-* A graphics engine can easily be used for non-game things
+* A graphics engine can easily be used for non-game things without sifting through unwanted features
 
-Note that this does not mean a game engine with a GUI SDK should not exist. It just means that a game engine should use a separate graphics engine. Perhaps even support multiple graphics libraries.
+Note that this does not mean a full-blown game engine with a GUI SDK should not exist. It just means that a game engine should use a separate graphics engine. Maybe even interchangeable graphics engines.
 
 #### Performance > ease of use
 One of the big limiters of how games/other graphical applications look is how many polygons can be rendered, how many lights can be simulated, what resolution textures can be used -- performance things.
@@ -36,3 +35,5 @@ Multiple renderers, multiple backing apis, not being locked to the usual init/up
 ####Cross platform
 Our theoretical engine already has multiple graphics APIs and multiple renderers. Having those things bring us the majority of the way to making a cross platform engine. A graphics engine should support all major platforms.
 
+####Optionally compiled features
+As many features as possible should be able to be disabled with compiler flags to reduce binary size for lightweight applications.
