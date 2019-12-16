@@ -47,7 +47,10 @@ Notes:
  deferred_render_plan->finalize_plan();                                                                                                        
  
  // Define meshes to draw
- diffuse_pass->set_draw_meshes(diffuse_pass, shaderset_index, mesh_array);
+ diffuse_pass->set_draw_meshes_for_shader_set(diffuse_pass, shaderset_index, mesh_array);
+ 
+ // Or, if we wanted to draw some arbitrary vertices not backed by a buffer
+ diffuse_pass->set_arbitrary_vertex_count(diffuse_pass, 3);
                                                                                                                                            
  // Give our passes some input data                                                                                                            
  //                                                                                                                                            
