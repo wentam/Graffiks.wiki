@@ -5,7 +5,7 @@ Implementation details:
 
 Notes:
 * Right now, our functions are "[set/def]_shaderset_attr_*" and are provided to the shaderset as a whole, basically assuming that the first shader are receiving the attributes. I feel like "[set/def]_shader_attr" that specifies a specific shader index within the set makes more sense.
-* Instead of accepting gfks_mesh objects, we could accept gfks_vertex_buffer objects. This would allow the user of the engine to manage vertex buffers, and prevent us from creating a separate vertex buffer for each mesh. Instead of accepting a mesh array, we could simply accept a single gfks_vertex_buffer.
+* Instead of accepting gfks_mesh objects, we could accept gfks_vertex_buffer objects. This would allow the user of the engine to manage vertex buffers, and prevent us from creating a separate vertex buffer for each mesh. Instead of accepting a mesh array, we could simply accept a single gfks_vertex_buffer. How different mesh topologies (such as VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST) play into this is TBD. We may want to support different meshes with different topo settings.
 
 ```C
  // Create render plan objects                                                                                                                 
