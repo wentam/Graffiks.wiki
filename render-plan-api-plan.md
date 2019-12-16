@@ -1,6 +1,6 @@
 Implementation details:
 * A graffiks render pass can *usually* be a vulkan subpass
-* A graffiks render pass should sometimes be a full vulkan "render pass", such as if the pass has asked for an input that requires multiple pixel inputs from the previous pass for a given fragment in the new pass (this is a subpass limitation).
+* A graffiks render pass should sometimes be a full vulkan "render pass", such as if the pass has asked for an input that requires multiple pixel inputs from the previous pass for a given fragment in the new pass (this is a subpass limitation). This is required for things like blurring or ambient occlusion
 * Multiple graffiks render passes *could* actually become a single subpass -- AKA if a set of render passes do not depend on eachother. This could potentially reduce overhead, but needs to be tested.
 
 ```C
