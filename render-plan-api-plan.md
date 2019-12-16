@@ -1,4 +1,4 @@
- ```
+ ```C
  // Create render plan objects                                                                                                                 
  gfks_render_plan *deferred_render_plan = gfks_create_render_plan(context);                                                                    
                                                                                                                                                
