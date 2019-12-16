@@ -5,6 +5,7 @@ Implementation details:
 
 Notes:
 * Right now, our functions are "[set/def]_shaderset_attr_*" and are provided to the shaderset as a whole, basically assuming that the first shader are receiving the attributes. I feel like "[set/def]_shader_attr" that specifies a specific shader index within the set makes more sense.
+* Instead of accepting gfks_mesh objects, we could accept gfks_vertex_buffer objects. This would allow the user of the engine to manage vertex buffers, and prevent us from creating a separate vertex buffer for each mesh. Instead of accepting a mesh array, we could simply accept a single gfks_vertex_buffer.
 
 ```C
  // Create render plan objects                                                                                                                 
@@ -34,7 +35,7 @@ Notes:
  // the 3nd arg is always an input index for the shader. The data type within the shader depends on the call.                                  
  uint32_t shaderset_index = diffuse_pass->add_shaderset(shaders);                                                                              
  diffuse_pass->def_shaderset_attr_vertex_location(diffuse_pass, shaderset_index, 0);                                                                    
- diffuse_pass->def_shaderset_attr_mesh_vertex_colors(diffuse_pass, shaderset_index, 1);                                                        
+ diffuse_pass->def_shaderset_attr_vertex_color(diffuse_pass, shaderset_index, 1);                                                        
  diffuse_pass->def_shaderset_attr_global_transformation_matrix(diffuse_pass, shaderset_index, 2);                                              
  diffuse_pass->def_shaderset_attr_mesh_transformation_matrix(diffuse_pass, shaderset_index, 3);                                                
  diffuse_pass->def_shaderset_attr_previous_pass(diffuse_pass, shaderset_index, 4, geometry_pass); // should error here if we don't have the dep
@@ -56,7 +57,7 @@ Notes:
  //                                                                                                                                            
  // set_shaderset_attr_* sets the value of a specified attr, and can be called any number of times                                             
  // 2nd arg is always the input index for the shader (we already have a unique ID, no need to make another)                                    
- diffuse_pass->set_shaderset_attr_mesh_vertex_colors(diffuse_pass, 1, mesh_index, color_array);                                                
+ diffuse_pass->set_shaderset_attr_vertex_color(diffuse_pass, 1, mesh_index, color_array);                                                
  diffuse_pass->set_shaderset_attr_global_transformation_matrix(diffuse_pass, 2, matrix);                                                       
  diffuse_pass->set_shaderset_attr_mesh_transformation_matrix(diffuse_pass, 3, mesh_index, matrix);
  diffuse_pass->apply_settings(diffuse_pass);                                         
