@@ -58,7 +58,8 @@ Notes:
  // 2nd arg is always the input index for the shader (we already have a unique ID, no need to make another)                                    
  diffuse_pass->set_shaderset_attr_mesh_vertex_colors(diffuse_pass, 1, mesh_index, color_array);                                                
  diffuse_pass->set_shaderset_attr_global_transformation_matrix(diffuse_pass, 2, matrix);                                                       
- diffuse_pass->set_shaderset_attr_mesh_transformation_matrix(diffuse_pass, 3, mesh_index, matrix);                                             
+ diffuse_pass->set_shaderset_attr_mesh_transformation_matrix(diffuse_pass, 3, mesh_index, matrix);
+ diffuse_pass->apply_settings(diffuse_pass);                                         
  // etc etc for other passes                                                                                                                   
                                                                                                                                                
  // Draw loop                                                                                                                                  
