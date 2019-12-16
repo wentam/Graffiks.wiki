@@ -3,6 +3,9 @@ Implementation details:
 * A graffiks render pass should sometimes be a full vulkan "render pass", such as if the pass has asked for an input that requires multiple pixel inputs from the previous pass for a given fragment in the new pass (this is a subpass limitation). This is required for things like blurring or ambient occlusion
 * Multiple graffiks render passes *could* actually become a single subpass if a set of render passes do not depend on eachother. This could potentially reduce overhead, but needs to be tested.
 
+Notes:
+* Right now, our functions are "[set/def]_shaderset_attr_*" and are provided to the shaderset as a whole, basically assuming that the first shader are receiving the attributes. I feel like "[set/def]_shader_attr" that specifies a specific shader index within the set makes more sense.
+
 ```C
  // Create render plan objects                                                                                                                 
  gfks_render_plan *deferred_render_plan = gfks_create_render_plan(context);                                                                    
@@ -30,7 +33,7 @@ Implementation details:
  // the 2nd arg is always the shaderset index within the pass info we want to feed this input to                                               
  // the 3nd arg is always an input index for the shader. The data type within the shader depends on the call.                                  
  uint32_t shaderset_index = diffuse_pass->add_shaderset(shaders);                                                                              
- diffuse_pass->def_shaderset_attr_meshes(diffuse_pass, shaderset_index, 0);                                                                    
+ diffuse_pass->def_shaderset_attr_vertex_location(diffuse_pass, shaderset_index, 0);                                                                    
  diffuse_pass->def_shaderset_attr_mesh_vertex_colors(diffuse_pass, shaderset_index, 1);                                                        
  diffuse_pass->def_shaderset_attr_global_transformation_matrix(diffuse_pass, shaderset_index, 2);                                              
  diffuse_pass->def_shaderset_attr_mesh_transformation_matrix(diffuse_pass, shaderset_index, 3);                                                
@@ -42,12 +45,14 @@ Implementation details:
                                                                                                                                                
  // All done planning - finalize the plan!                                                                                                     
  deferred_render_plan->finalize_plan();                                                                                                        
-                                                                                                                                               
+ 
+ // Define meshes to draw
+ diffuse_pass->set_draw_meshes(diffuse_pass, shaderset_index, mesh_array);
+                                                                                                                                           
  // Give our passes some input data                                                                                                            
  //                                                                                                                                            
  // set_shaderset_attr_* sets the value of a specified attr, and can be called any number of times                                             
  // 2nd arg is always the input index for the shader (we already have a unique ID, no need to make another)                                    
- diffuse_pass->set_shaderset_attr_meshes(diffuse_pass, 0, mesh_array); // mesh_array could be a gfks_meshgroup object to do your memory stuffs 
  diffuse_pass->set_shaderset_attr_mesh_vertex_colors(diffuse_pass, 1, mesh_index, color_array);                                                
  diffuse_pass->set_shaderset_attr_global_transformation_matrix(diffuse_pass, 2, matrix);                                                       
  diffuse_pass->set_shaderset_attr_mesh_transformation_matrix(diffuse_pass, 3, mesh_index, matrix);                                             
